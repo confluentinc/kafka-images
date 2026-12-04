@@ -166,8 +166,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-AMD
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-AMD --force
   - name: Deploy AMD confluentinc/cp-server-connect
     dependencies: ["Build, Test, & Scan AMD"]
     run:
@@ -344,8 +344,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-ARM
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-ARM --force
   - name: Deploy ARM confluentinc/cp-server-connect
     dependencies: ["Build & Test ARM"]
     run:
@@ -537,8 +537,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-S390X
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-S390X --force
   - name: Deploy s390x confluentinc/cp-server
     dependencies: ["Build & Test s390x"]
     run:
