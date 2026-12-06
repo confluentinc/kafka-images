@@ -161,7 +161,7 @@ blocks:
                 printf 'export %s=%q\n' "$var" "${!var}"
               done > env_vars.sh
             - cat env_vars.sh
-            - artifact push workflow env_vars.sh
+            - artifact push workflow env_vars.sh --force
   - name: Build, Test, & Scan AMD
     dependencies: ["Resolve Build Metadata"]
     run:
@@ -191,8 +191,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-AMD
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-AMD --force
   - name: Build & Test ARM
     dependencies: ["Resolve Build Metadata"]
     run:
@@ -220,8 +220,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-ARM
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-ARM --force
   - name: Build & Test s390x
     dependencies: ["Resolve Build Metadata"]
     run:
@@ -249,8 +249,8 @@ blocks:
         always:
           commands:
             - . publish-test-results
-            - artifact push workflow target/test-results
-            - artifact push workflow target --destination target-S390X
+            - artifact push workflow target/test-results --force
+            - artifact push workflow target --destination target-S390X --force
 after_pipeline:
   task:
     agent:
