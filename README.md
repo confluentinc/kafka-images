@@ -32,7 +32,7 @@ This project builds Docker images with Maven. The images install Confluent Platf
 
 Build from a release branch whose name ends in `-post`, for example `8.4.1-post`. These match released Confluent Platform versions whose packages are public.
 
-Do not build from `master`, `8.x` or `7.x`. These are development branches, and their packages are not published anywhere public, so the build fails.
+**Do not** build from `master`, `8.x` or `7.x`. These are development branches, and their packages are not public, so the build fails.
 
 ```
 git clone --branch 8.4.1-post https://github.com/confluentinc/kafka-images.git
