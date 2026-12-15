@@ -88,6 +88,8 @@ mvn clean package -P<profile> -DskipTests \
 
 For example, on `8.4.1-post` the profile is `docker-fabric8`, so the command is `mvn clean package -Pdocker-fabric8 -DskipTests ...`.
 
+If the profile is `docker` and you are on a Mac with Apple Silicon, this command fails. See [Apple Silicon and the `docker` profile](#apple-silicon-and-the-docker-profile) below.
+
 To confirm the images were built, check that the server module takes minutes rather than seconds, and list them:
 
 ```
@@ -110,3 +112,48 @@ export DOCKER_HOST=unix://$HOME/.docker/run/docker.sock
 ```
 
 Without it, the build fails with `No <dockerHost> given, no DOCKER_HOST environment variable`.
+
+#### Apple Silicon and the `docker` profile
+
+Older branches (for example `8.2.0-post`) build with the `docker` profile, which uses `com.spotify:dockerfile-maven-plugin`. That plugin does not run on Apple Silicon. The build fails with `UnsatisfiedLinkError` and `missing compatible architecture (have 'i386,x86_64', need 'arm64e, arm64e.v1, arm64, arm64')`.
+
+On those branches, build each image with `docker build` instead. Maven is not needed, because the Dockerfiles only copy files that are already in the repository. Replace `8.2.0` and `8.2` with the version of the branch you checked out.
+
+Build `cp-server` first:
+
+```
+cd server
+docker build -f Dockerfile.ubi9 \
+    --build-arg DOCKER_UPSTREAM_REGISTRY=docker.io/ \
+    --build-arg DOCKER_UPSTREAM_TAG=8.2.0 \
+    --build-arg CONFLUENT_PACKAGES_REPO=https://packages.confluent.io/rpm/8.2 \
+    --build-arg CONFLUENT_VERSION=8.2.0 \
+    --build-arg PROJECT_VERSION=8.2.0 \
+    --build-arg ARTIFACT_ID=cp-server \
+    -t placeholder/confluentinc/cp-server:8.2.0-ubi9 .
+```
+
+`kafka` and `local` are built the same way. Set `ARTIFACT_ID` and the `-t` tag to `cp-kafka` or `confluent-local`.
+
+The other images start from an image in this repository, so build that one first and pass its prefix and tag with `DOCKER_REGISTRY` and `DOCKER_TAG`:
+
+| Image | Built from |
+|---|---|
+| `server-connect-base` | `cp-server` |
+| `server-connect` | `cp-server-connect-base` |
+| `kafka-connect-base` | `cp-kafka` |
+| `kafka-connect` | `cp-kafka-connect-base` |
+
+For example:
+
+```
+cd ../server-connect-base
+docker build -f Dockerfile.ubi9 \
+    --build-arg DOCKER_REGISTRY=placeholder/ \
+    --build-arg DOCKER_TAG=8.2.0-ubi9 \
+    --build-arg CONFLUENT_PACKAGES_REPO=https://packages.confluent.io/rpm/8.2 \
+    --build-arg CONFLUENT_VERSION=8.2.0 \
+    --build-arg PROJECT_VERSION=8.2.0 \
+    --build-arg ARTIFACT_ID=cp-server-connect-base \
+    -t placeholder/confluentinc/cp-server-connect-base:8.2.0-ubi9 .
+```
