@@ -115,7 +115,7 @@ Without it, the build fails with `No <dockerHost> given, no DOCKER_HOST environm
 
 #### Apple Silicon and the `docker` profile
 
-Older branches (for example `8.2.0-post`) build with the `docker` profile, which uses `com.spotify:dockerfile-maven-plugin`. That plugin does not run on Apple Silicon. The build fails with `UnsatisfiedLinkError` and `missing compatible architecture (have 'i386,x86_64', need 'arm64e, arm64e.v1, arm64, arm64')`.
+Older branches (for example `8.2.0-post`) build with the `docker` profile, which uses an older Maven plugin (`dockerfile-maven-plugin`) that does not run on Apple Silicon. The build fails with `UnsatisfiedLinkError` and `missing compatible architecture (have 'i386,x86_64', need 'arm64e, arm64e.v1, arm64, arm64')`.
 
 On those branches, build each image with `docker build` instead. Maven is not needed, because the Dockerfiles only copy files that are already in the repository. Replace `8.2.0` and `8.2` with the version of the branch you checked out.
 
