@@ -26,14 +26,16 @@ semaphore:
     'confluentinc/cp-kafka-connect-base',
     'confluentinc/cp-enterprise-kafka',
     'confluentinc/cp-kafka',
-    'confluentinc/confluent-local'
+    'confluentinc/confluent-local',
+    'confluentinc/cp-zookeeper'
   ]
   community_maven_modules: [
     'kafka-connect',
     'kafka-connect-base',
     'ce-kafka',
     'kafka',
-    'local'
+    'local',
+    'zookeeper'
   ]
   maven_phase: 'verify'
   maven_skip_deploy: true

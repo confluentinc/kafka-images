@@ -48,7 +48,7 @@ global_job_config:
       - . get-auth-token dockerhub
       - export AMD_ARCH=.amd64
       - export ARM_ARCH=.arm64
-      - export COMMUNITY_DOCKER_REPOS="confluentinc/cp-kafka-connect confluentinc/cp-kafka-connect-base confluentinc/cp-enterprise-kafka confluentinc/cp-kafka confluentinc/confluent-local"
+      - export COMMUNITY_DOCKER_REPOS="confluentinc/cp-kafka-connect confluentinc/cp-kafka-connect-base confluentinc/cp-enterprise-kafka confluentinc/cp-kafka confluentinc/confluent-local confluentinc/cp-zookeeper"
       - |
         if [[ $SKIP_COMMUNITY == "True" ]]; then
           for skip_repo in $COMMUNITY_DOCKER_REPOS; do
