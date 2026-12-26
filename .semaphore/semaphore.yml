@@ -11,6 +11,10 @@ agent:
   machine:
     type: s1-prod-ubuntu24-04-amd64-1
 
+auto_cancel:
+  running:
+    when: "branch != 'master' and branch != 'main' and branch !~ '^\\d+\\.\\d+\\.x$' and branch !~ '^\\d+\\.\\d+\\.\\d+-cp\\d+-rc\\d+$' and branch !~ '^\\d+\\.\\d+\\.\\d+-rc\\d+$' and branch !~ '^gh-readonly-queue\\/.*$'"
+
 fail_fast:
   cancel:
     when: "true"
